@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Clash Royale — Card Encyclopedia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet"/>
+<style>
+/* ===== VARIABLES ===== */
+:root {
+  --gold: #FFD700;
+  --gold2: #FFA500;
+  --dark: #0a0a1a;
+  --darker: #060610;
+  --card-bg: #11112a;
+  --card-border: #2a2a5a;
+  --purple: #6c2bd9;
+  --purple2: #9b5de5;
+  --blue: #1e90ff;
+  --red: #e63946;
+  --green: #2dc653;
+  --teal: #00d4ff;
+  --text: #e0e0ff;
+  --muted: #8888aa;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--darker);
+  color: var(--text);
+  font-family: 'Exo 2', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ===== INTRO SCREEN ===== */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#intro-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #1a0033 0%, #000 70%);
+}
+
+.intro-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: particleFly linear infinite;
+  opacity: 0;
+}
+
+@keyframes particleFly {
+  0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(-20vh) scale(1.5); opacity: 0; }
+}
+
+#intro-crown {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(60px, 12vw, 120px);
+  animation: crownDrop 0.8s cubic-bezier(.17,.67,.28,1.5) 0.3s both;
+  filter: drop-shadow(0 0 30px var(--gold));
+}
+
+@keyframes crownDrop {
+  from { transform: translateY(-200px) rotate(-15deg); opacity: 0; }
+  to   { transform: translateY(0) rotate(0deg); opacity: 1; }
+}
+
+#intro-text {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-top: 20px;
+}
+
+#intro-text .hello {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(18px, 4vw, 36px);
+  color: var(--muted);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  animation: fadeSlideUp 0.7s ease 0.9s both;
+}
+
+#intro-text .warrior {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(40px, 10vw, 100px);
+  font-weight: 900;
+  background: linear-gradient(135deg, #FFD700 0%, #FF6B00 40%, #FFD700 80%, #FFF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  animation: warriorReveal 1s cubic-bezier(.17,.67,.28,1.3) 1.2s both;
+  text-shadow: none;
+  filter: drop-shadow(0 0 40px rgba(255,165,0,0.8));
+}
+
+@keyframes warriorReveal {
+  from { transform: scale(0.3) rotateX(60deg); opacity: 0; filter: drop-shadow(0 0 80px #FFD700); }
+  to   { transform: scale(1) rotateX(0deg); opacity: 1; }
+}
+
+@keyframes fadeSlideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+.intro-sword-left, .intro-sword-right {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(24px, 5vw, 50px);
+  animation: fadeSlideUp 0.7s ease 1.8s both;
+}
+
+.intro-sword-left { margin-right: 20px; animation-name: swordLeft; }
+.intro-sword-right { margin-left: 20px; animation-name: swordRight; }
+
+@keyframes swordLeft {
+  from { transform: translateX(-60px) rotate(-30deg); opacity: 0; }
+  to   { transform: translateX(0) rotate(0deg); opacity: 1; }
+}
+@keyframes swordRight {
+  from { transform: translateX(60px) rotate(30deg); opacity: 0; }
+  to   { transform: translateX(0) rotate(0deg); opacity: 1; }
+}
+
+.intro-swords-row {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  animation: fadeSlideUp 0.5s ease 2.2s both;
+}
+
+.intro-subtitle {
+  font-family: 'Exo 2', sans-serif;
+  font-size: clamp(12px, 2vw, 18px);
+  color: var(--teal);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin: 0 15px;
+}
+
+.intro-flash {
+  position: absolute;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  z-index: 3;
+  pointer-events: none;
+  animation: introFlash 0.4s ease 3.4s both;
+}
+
+@keyframes introFlash {
+  0%   { opacity: 0; }
+  50%  { opacity: 0.6; }
+  100% { opacity: 0; }
+}
+
+/* ===== MAIN APP ===== */
+#app {
+  display: none;
+  min-height: 100vh;
+  background: var(--darker);
+}
+
+#app.visible { display: block; }
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(6,6,16,0.95);
+  border-bottom: 1px solid rgba(255,215,0,0.2);
+  backdrop-filter: blur(20px);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-logo .crown { font-size: 28px; filter: drop-shadow(0 0 8px var(--gold)); }
+
+.header-logo h1 {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(12px, 2.5vw, 20px);
+  background: linear-gradient(90deg, var(--gold), var(--gold2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  white-space: nowrap;
+}
+
+.header-stats {
+  display: flex;
+  gap: 20px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stat-badge {
+  background: rgba(255,215,0,0.08);
+  border: 1px solid rgba(255,215,0,0.2);
+  border-radius: 20px;
+  padding: 4px 14px;
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+/* Search & Filter Bar */
+.controls {
+  padding: 24px 24px 8px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+  max-width: 380px;
+}
+
+.search-wrap .search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  pointer-events: none;
+}
+
+#search-input {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 30px;
+  padding: 10px 16px 10px 42px;
+  color: var(--text);
+  font-family: 'Exo 2', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+#search-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(255,215,0,0.1);
+}
+
+.filter-btn {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  padding: 8px 18px;
+  color: var(--muted);
+  font-family: 'Exo 2', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.filter-btn:hover, .filter-btn.active {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(255,215,0,0.08);
+}
+
+/* Sort */
+.sort-select {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  padding: 8px 16px;
+  color: var(--muted);
+  font-family: 'Exo 2', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.sort-select:focus { border-color: var(--gold); color: var(--gold); }
+.sort-select option { background: #111; color: var(--text); }
+
+/* Card Grid */
+.section-title {
+  padding: 16px 24px 4px;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(14px, 2vw, 18px);
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title::after {
+  content:'';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255,215,0,0.4), transparent);
+}
+
+#card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px;
+  padding: 12px 24px 40px;
+}
+
+/* Individual Card */
+.cr-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(.17,.67,.28,1.3), box-shadow 0.25s, border-color 0.25s;
+  position: relative;
+  animation: cardAppear 0.4s ease both;
+}
+
+@keyframes cardAppear {
+  from { opacity:0; transform: scale(0.8) translateY(20px); }
+  to   { opacity:1; transform: scale(1) translateY(0); }
+}
+
+.cr-card:hover {
+  transform: translateY(-6px) scale(1.04);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.5), 0 0 20px var(--card-glow, rgba(255,215,0,0.3));
+  border-color: var(--card-accent, var(--gold));
+  z-index: 2;
+}
+
+.cr-card .rarity-bar {
+  height: 3px;
+  width: 100%;
+}
+
+.card-art {
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(40px, 6vw, 56px);
+  background: radial-gradient(ellipse at 60% 30%, var(--card-top, #1a1a3a), var(--card-bg, #11112a));
+  position: relative;
+  overflow: hidden;
+}
+
+.card-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at top, rgba(255,255,255,0.05), transparent 60%);
+}
+
+.elixir-cost {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  width: 26px;
+  height: 26px;
+  background: linear-gradient(135deg, #b43fdf, #7b2fbe);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(180,63,223,0.6);
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.card-info {
+  padding: 8px 10px 10px;
+}
+
+.card-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.rarity-pill {
+  padding: 1px 7px;
+  border-radius: 10px;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Rarity colors */
+.rarity-Common    { background: rgba(150,150,180,0.2); color: #aaa; border: 1px solid rgba(150,150,180,0.3); }
+.rarity-Rare      { background: rgba(30,144,255,0.15); color: #5ab0ff; border: 1px solid rgba(30,144,255,0.3); }
+.rarity-Epic      { background: rgba(108,43,217,0.2); color: #b87cff; border: 1px solid rgba(108,43,217,0.4); }
+.rarity-Legendary { background: rgba(255,165,0,0.15); color: #FFD700; border: 1px solid rgba(255,165,0,0.4); }
+.rarity-Champion  { background: rgba(0,212,255,0.15); color: #00d4ff; border: 1px solid rgba(0,212,255,0.4); }
+
+/* Rarity bar colors */
+.bar-Common    { background: linear-gradient(90deg, #888, #aaa); }
+.bar-Rare      { background: linear-gradient(90deg, #1e90ff, #87ceeb); }
+.bar-Epic      { background: linear-gradient(90deg, #6c2bd9, #b87cff); }
+.bar-Legendary { background: linear-gradient(90deg, #FFD700, #FFF); }
+.bar-Champion  { background: linear-gradient(90deg, #00d4ff, #fff); }
+
+/* ===== MODAL ===== */
+#modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+#modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+#modal {
+  background: linear-gradient(145deg, #13132e, #0d0d22);
+  border: 1px solid rgba(255,215,0,0.25);
+  border-radius: 24px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  transform: scale(0.8) translateY(40px);
+  transition: transform 0.35s cubic-bezier(.17,.67,.28,1.3);
+  box-shadow: 0 40px 100px rgba(0,0,0,0.8), 0 0 60px rgba(255,215,0,0.08);
+}
+
+#modal-overlay.open #modal {
+  transform: scale(1) translateY(0);
+}
+
+/* Scrollbar */
+#modal::-webkit-scrollbar { width: 4px; }
+#modal::-webkit-scrollbar-track { background: transparent; }
+#modal::-webkit-scrollbar-thumb { background: rgba(255,215,0,0.3); border-radius: 4px; }
+
+.modal-header {
+  padding: 24px 24px 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.modal-title-area h2 {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(18px, 4vw, 28px);
+  background: linear-gradient(90deg, #FFD700, #FF8C00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 6px;
+}
+
+.modal-close {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--muted);
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.modal-close:hover { background: rgba(255,60,60,0.2); color: #ff6b6b; border-color: rgba(255,60,60,0.3); }
+
+/* Character Stage */
+.character-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(ellipse at center, rgba(255,215,0,0.05) 0%, transparent 70%);
+  position: relative;
+  min-height: 200px;
+}
+
+.stage-bg-glow {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  height: 30px;
+  background: radial-gradient(ellipse, rgba(255,215,0,0.25), transparent 70%);
+  border-radius: 50%;
+  filter: blur(6px);
+}
+
+.stage-bg-circle {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,215,0,0.1);
+  animation: stagePulse 3s ease infinite;
+}
+
+.stage-bg-circle:nth-child(2) { width: 200px; height: 200px; animation-delay: 0.5s; opacity: 0.5; }
+.stage-bg-circle:nth-child(3) { width: 240px; height: 240px; animation-delay: 1s; opacity: 0.25; }
+
+@keyframes stagePulse {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.05); opacity: 0.15; }
+}
+
+#modal-character {
+  font-size: clamp(80px, 15vw, 120px);
+  position: relative;
+  z-index: 2;
+  animation: characterIdle 3s ease infinite;
+  cursor: default;
+  filter: drop-shadow(0 8px 20px rgba(0,0,0,0.5));
+  display: inline-block;
+}
+
+@keyframes characterIdle {
+  0%   { transform: translateX(0) rotate(-2deg) scale(1); }
+  20%  { transform: translateX(-8px) rotate(-4deg) scale(1.02); }
+  40%  { transform: translateX(-4px) rotate(-1deg) scale(1.01); }
+  60%  { transform: translateX(8px) rotate(3deg) scale(1.02); }
+  80%  { transform: translateX(4px) rotate(1deg) scale(1.01); }
+  100% { transform: translateX(0) rotate(-2deg) scale(1); }
+}
+
+/* Stats */
+.modal-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 16px 24px;
+}
+
+.stat-item {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.stat-value {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.stat-value.gold { color: var(--gold); }
+.stat-value.blue { color: var(--blue); }
+.stat-value.green { color: var(--green); }
+.stat-value.purple { color: var(--purple2); }
+.stat-value.teal { color: var(--teal); }
+
+/* Stat Bar */
+.stat-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 24px;
+  font-size: 12px;
+}
+
+.stat-bar-label { width: 80px; color: var(--muted); font-weight: 600; }
+.stat-bar-track {
+  flex: 1;
+  height: 6px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.stat-bar-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.8s cubic-bezier(.17,.67,.28,1.3);
+  width: 0;
+}
+
+.modal-desc {
+  padding: 16px 24px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.modal-desc p { margin-bottom: 8px; }
+
+.modal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 4px 24px 24px;
+}
+
+.modal-tag {
+  background: rgba(255,215,0,0.07);
+  border: 1px solid rgba(255,215,0,0.2);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 11px;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* No results */
+#no-results {
+  display: none;
+  padding: 60px 24px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 16px;
+  grid-column: 1/-1;
+}
+
+#no-results .nr-icon { font-size: 48px; margin-bottom: 12px; }
+
+/* Scrollbar for body */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--darker); }
+::-webkit-scrollbar-thumb { background: rgba(255,215,0,0.25); border-radius: 6px; }
+
+/* Responsive */
+@media (max-width: 600px) {
+  #card-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; padding: 10px 12px 30px; }
+  .controls { padding: 16px 12px 6px; }
+  .site-header { padding: 0 12px; }
+  #modal { border-radius: 16px; }
+  .modal-stats { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+  <div id="intro-bg"></div>
+  <div class="intro-particles" id="particles"></div>
+  <div id="intro-crown">👑</div>
+  <div id="intro-text">
+    <div class="hello">— Hello —</div>
+    <div class="warrior">WARRIOR</div>
+    <div class="intro-swords-row">
+      <span class="intro-sword-left">⚔️</span>
+      <span class="intro-subtitle">Clash Royale</span>
+      <span class="intro-sword-right">⚔️</span>
+    </div>
+  </div>
+  <div class="intro-flash"></div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+  <header class="site-header">
+    <div class="header-logo">
+      <span class="crown">👑</span>
+      <h1>Clash Royale — Card Encyclopedia</h1>
+    </div>
+    <div class="header-stats">
+      <span class="stat-badge" id="total-badge">Loading...</span>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-input" placeholder="Search cards..."/>
+    </div>
+    <button class="filter-btn active" data-filter="All">All</button>
+    <button class="filter-btn" data-filter="Common">Common</button>
+    <button class="filter-btn" data-filter="Rare">Rare</button>
+    <button class="filter-btn" data-filter="Epic">Epic</button>
+    <button class="filter-btn" data-filter="Legendary">Legendary</button>
+    <button class="filter-btn" data-filter="Champion">Champion</button>
+    <select class="sort-select" id="sort-select">
+      <option value="name">Sort: Name</option>
+      <option value="elixir">Sort: Elixir ↑</option>
+      <option value="elixir-desc">Sort: Elixir ↓</option>
+      <option value="rarity">Sort: Rarity</option>
+    </select>
+  </div>
+
+  <div class="section-title" id="section-title">⚔️ All Cards</div>
+
+  <div id="card-grid"></div>
+</div>
+
+<!-- MODAL -->
+<div id="modal-overlay">
+  <div id="modal">
+    <div class="modal-header">
+      <div class="modal-title-area">
+        <h2 id="modal-name"></h2>
+        <div id="modal-header-meta" style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);"></div>
+      </div>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+
+    <div class="character-stage">
+      <div class="stage-bg-circle"></div>
+      <div class="stage-bg-circle"></div>
+      <div class="stage-bg-circle"></div>
+      <div class="stage-bg-glow"></div>
+      <div id="modal-character">⚔️</div>
+    </div>
+
+    <div class="modal-stats" id="modal-stats"></div>
+
+    <div class="stat-bar-row">
+      <span class="stat-bar-label">Damage</span>
+      <div class="stat-bar-track"><div class="stat-bar-fill" id="bar-damage" style="background:linear-gradient(90deg,#e63946,#ff6b6b)"></div></div>
+    </div>
+    <div class="stat-bar-row">
+      <span class="stat-bar-label">HP</span>
+      <div class="stat-bar-track"><div class="stat-bar-fill" id="bar-hp" style="background:linear-gradient(90deg,#2dc653,#7fff7f)"></div></div>
+    </div>
+    <div class="stat-bar-row">
+      <span class="stat-bar-label">Speed</span>
+      <div class="stat-bar-track"><div class="stat-bar-fill" id="bar-speed" style="background:linear-gradient(90deg,#1e90ff,#87ceeb)"></div></div>
+    </div>
+
+    <div class="modal-desc" id="modal-desc"></div>
+    <div class="modal-tags" id="modal-tags"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DATA — 60 Clash Royale cards
+// ============================================================
+const CARDS = [
+  // COMMON
+  { id:1, name:"Knight",       emoji:"⚔️",  elixir:3, rarity:"Common",    type:"Troop",  arena:0, hp:85, dmg:65, speed:60, tags:["Melee","Ground","Tanky"], desc:"A trusty, strong, fast, and heavy Knight. He needs no description other than that." },
+  { id:2, name:"Archers",      emoji:"🏹",  elixir:3, rarity:"Common",    type:"Troop",  arena:1, hp:30, dmg:40, speed:50, tags:["Ranged","Air","Ground"], desc:"A pair of Archers with a knack for lofting arrows over the River. The more the merrier!" },
+  { id:3, name:"Goblins",      emoji:"👺",  elixir:2, rarity:"Common",    type:"Troop",  arena:1, hp:20, dmg:45, speed:80, tags:["Melee","Ground","Fast"], desc:"Three fast, cheap, and disposable little Goblins. Stab stab stab!" },
+  { id:4, name:"Giant",        emoji:"🗿",  elixir:5, rarity:"Common",    type:"Troop",  arena:0, hp:95, dmg:55, speed:30, tags:["Melee","Ground","Tanky"], desc:"Slow but durable, only attacks buildings. A real fixer-upper of a fellow." },
+  { id:5, name:"Fireball",     emoji:"🔥",  elixir:4, rarity:"Common",    type:"Spell",  arena:0, hp:0,  dmg:80, speed:0,  tags:["Spell","AoE","Damage"], desc:"Annihilate nearby enemies with a giant Fireball, leaving hot coals in its wake." },
+  { id:6, name:"Arrows",       emoji:"🏹",  elixir:3, rarity:"Common",    type:"Spell",  arena:0, hp:0,  dmg:35, speed:0,  tags:["Spell","AoE","Air"], desc:"Arrows pepper a large area, damaging all enemies. Effective against swarms." },
+  { id:7, name:"Bomber",       emoji:"💣",  elixir:2, rarity:"Common",    type:"Troop",  arena:2, hp:25, dmg:55, speed:45, tags:["Ranged","AoE","Ground"], desc:"Small and weak, but he chucks bombs with deadly effect. Great vs grouped enemies." },
+  { id:8, name:"Minions",      emoji:"🦇",  elixir:3, rarity:"Common",    type:"Troop",  arena:2, hp:20, dmg:38, speed:70, tags:["Air","Melee","Swarm"], desc:"Three fast, cheap aerial Minions. Minions, being creatures of the air, take damage..." },
+  { id:9, name:"Spear Goblins",emoji:"🗡️", elixir:2, rarity:"Common",    type:"Troop",  arena:3, hp:18, dmg:33, speed:70, tags:["Ranged","Ground","Fast"], desc:"Three Spear Goblins for the price of two! It's a bargain deal!" },
+  { id:10,name:"Skeleton Army", emoji:"💀", elixir:3, rarity:"Common",    type:"Troop",  arena:9, hp:10, dmg:28, speed:75, tags:["Melee","Ground","Swarm"], desc:"Summons an army of Skeletons. So spooky that even the Battle Ram gets nervous." },
+  { id:11,name:"Zap",           emoji:"⚡", elixir:2, rarity:"Common",    type:"Spell",  arena:5, hp:0,  dmg:20, speed:0,  tags:["Spell","Stun","AoE"], desc:"Zaps enemies, briefly stunning and damaging them. Loved by the goblin engineers." },
+  { id:12,name:"Cannon",        emoji:"💥", elixir:3, rarity:"Common",    type:"Building",arena:3,hp:40, dmg:60, speed:0,  tags:["Building","Defensive","Ground"], desc:"Defensive building. Fires cannonballs to slow-rolling enemies." },
+  { id:13,name:"Tesla",         emoji:"⚡", elixir:4, rarity:"Common",    type:"Building",arena:7,hp:50, dmg:50, speed:0,  tags:["Building","Air","Ground"], desc:"Defensive building that hides underground. Emerges when enemy troops come close." },
+  { id:14,name:"Tombstone",     emoji:"🪦", elixir:3, rarity:"Common",    type:"Building",arena:2,hp:35, dmg:0,  speed:0,  tags:["Building","Spawner"], desc:"Spawns Skeletons every few seconds. When destroyed, spawns a bunch of Skeletons." },
+  { id:15,name:"Mortar",        emoji:"🎯", elixir:4, rarity:"Common",    type:"Building",arena:6,hp:40, dmg:70, speed:0,  tags:["Building","Ranged","AoE"], desc:"Defensive/offensive building that lobs exploding projectiles at enemies." },
+  // RARE
+  { id:16,name:"Mini P.E.K.K.A",emoji:"🤖", elixir:4, rarity:"Rare",     type:"Troop",  arena:0, hp:75, dmg:90, speed:60, tags:["Melee","Ground","DPS"], desc:"The Mini P.E.K.K.A. runs fast, hits hard, and is a huge pain in the neck for the opposing team." },
+  { id:17,name:"Musketeer",     emoji:"🔫", elixir:4, rarity:"Rare",     type:"Troop",  arena:0, hp:50, dmg:65, speed:50, tags:["Ranged","Air","Ground"], desc:"Don't be fooled by her delicately coiffed hair, the Musketeer has a steady hand with her trusty boomstick." },
+  { id:18,name:"Hog Rider",     emoji:"🐗", elixir:4, rarity:"Rare",     type:"Troop",  arena:4, hp:65, dmg:70, speed:70, tags:["Melee","Building","Fast"], desc:"Fast melee troop that targets buildings and can jump over the river. He followed the Barbarians here looking for a fight." },
+  { id:19,name:"Valkyrie",      emoji:"🪓", elixir:4, rarity:"Rare",     type:"Troop",  arena:1, hp:80, dmg:72, speed:55, tags:["Melee","AoE","Tanky"], desc:"Tough and resilient, she spins in circles and deals area damage." },
+  { id:20,name:"Witch",         emoji:"🧙", elixir:5, rarity:"Rare",     type:"Troop",  arena:5, hp:45, dmg:55, speed:50, tags:["Ranged","Summons","AoE"], desc:"Summons Skeletons and casts area damage spells. Gives a whole new meaning to witch hunt." },
+  { id:21,name:"Goblin Barrel", emoji:"🛢️",elixir:3, rarity:"Rare",     type:"Spell",  arena:3, hp:0,  dmg:40, speed:0,  tags:["Spell","Deploy","Surprise"], desc:"Spawns three Goblins anywhere in the Arena. It's going to be a thrilling ride, boys!" },
+  { id:22,name:"Rocket",        emoji:"🚀", elixir:6, rarity:"Rare",     type:"Spell",  arena:6, hp:0,  dmg:95, speed:0,  tags:["Spell","Direct","Damage"], desc:"Fires a rocket that deals massive damage. Effective against high HP troops or towers." },
+  { id:23,name:"Barbarians",    emoji:"⚔️", elixir:5, rarity:"Rare",     type:"Troop",  arena:3, hp:55, dmg:60, speed:55, tags:["Melee","Ground","Swarm"], desc:"Four Barbarians burst out of a barrel, surprising your enemies." },
+  { id:24,name:"Ice Spirit",    emoji:"❄️", elixir:1, rarity:"Rare",     type:"Troop",  arena:8, hp:15, dmg:10, speed:65, tags:["Melee","Freeze","Cheap"], desc:"This icy fellow is a one-hit-wonder. If he connects, he freezes nearby enemies." },
+  { id:25,name:"Fire Spirit",   emoji:"🔥", elixir:1, rarity:"Rare",     type:"Troop",  arena:5, hp:15, dmg:12, speed:65, tags:["Melee","AoE","Cheap"], desc:"Bursts into flames and explodes, dealing damage to surrounding enemies." },
+  { id:26,name:"Electro Spirit",emoji:"⚡", elixir:1, rarity:"Rare",     type:"Troop",  arena:13,hp:13, dmg:9,  speed:65, tags:["Melee","Chain","Cheap"], desc:"Zaps nearby enemies with chain lightning as it jumps. Tiny but electrifying!" },
+  { id:27,name:"Royal Recruits",emoji:"🛡️",elixir:7, rarity:"Rare",     type:"Troop",  arena:7, hp:50, dmg:55, speed:50, tags:["Melee","Ground","Tanky"], desc:"Six recruits form a defensive line. United they stand, divided they fall." },
+  { id:28,name:"Furnace",       emoji:"🏭", elixir:4, rarity:"Rare",     type:"Building",arena:5,hp:45, dmg:0,  speed:0,  tags:["Building","Spawner","Fire"], desc:"Constantly spawns Fire Spirits to a random location in the arena." },
+  { id:29,name:"Bomb Tower",    emoji:"💣", elixir:4, rarity:"Rare",     type:"Building",arena:2,hp:55, dmg:65, speed:0,  tags:["Building","AoE","Defensive"], desc:"Defensive building that throws bombs. Deals area damage to swarms." },
+  { id:30,name:"Barbarian Hut", emoji:"🏕️",elixir:6, rarity:"Rare",     type:"Building",arena:3,hp:60, dmg:0,  speed:0,  tags:["Building","Spawner","Push"], desc:"Spawns Barbarians. A home away from home — if home is a mud hut with axes." },
+  // EPIC
+  { id:31,name:"P.E.K.K.A",    emoji:"🦾", elixir:7, rarity:"Epic",     type:"Troop",  arena:4, hp:98, dmg:95, speed:45, tags:["Melee","Ground","Tanky","DPS"], desc:"A heavily armored, slow-moving machine of destruction. Slow on the field but a massive threat. What does P.E.K.K.A stand for? Nobody knows." },
+  { id:32,name:"Baby Dragon",   emoji:"🐉", elixir:4, rarity:"Epic",     type:"Troop",  arena:0, hp:60, dmg:58, speed:55, tags:["Air","AoE","Splash"], desc:"Lil' fire-breather does a small amount of area fire damage. Baby. Dragon." },
+  { id:33,name:"Balloon",       emoji:"🎈", elixir:5, rarity:"Epic",     type:"Troop",  arena:2, hp:70, dmg:85, speed:45, tags:["Air","Building","Splash"], desc:"As pretty as a red balloon, but not so peaceful. Targets buildings and drops bombs." },
+  { id:34,name:"Goblin Giant",  emoji:"🗿", elixir:6, rarity:"Epic",     type:"Troop",  arena:9, hp:90, dmg:50, speed:40, tags:["Melee","Building","Shield"], desc:"A behemoth of a Goblin that only targets buildings. Carries two Spear Goblins on his back!" },
+  { id:35,name:"Witch",         emoji:"🧙", elixir:5, rarity:"Epic",     type:"Troop",  arena:5, hp:45, dmg:55, speed:50, tags:["Ranged","Summons"], desc:"Dark arts and Skeleton spawning make her a formidable force." },
+  { id:36,name:"Skeleton Dragons",emoji:"🐲",elixir:4,rarity:"Epic",     type:"Troop",  arena:13,hp:40, dmg:48, speed:55, tags:["Air","AoE","Undead"], desc:"Two Skeleton Dragons circle the skies, breathing flames. Undead and dangerous." },
+  { id:37,name:"Guards",        emoji:"🛡️",elixir:3, rarity:"Epic",     type:"Troop",  arena:7, hp:35, dmg:42, speed:60, tags:["Melee","Shield","Ground"], desc:"Three Shield-bearing Skeletons that protect themselves until their shields are destroyed." },
+  { id:38,name:"Executioner",   emoji:"🪓", elixir:5, rarity:"Epic",     type:"Troop",  arena:9, hp:55, dmg:68, speed:50, tags:["Ranged","AoE","Air"], desc:"He throws his axe like a boomerang, dealing AoE damage on the way out and back." },
+  { id:39,name:"Battle Ram",    emoji:"🐏", elixir:4, rarity:"Epic",     type:"Troop",  arena:6, hp:60, dmg:75, speed:80, tags:["Melee","Building","Fast"], desc:"Breaks through buildings like no one's business. Two Barbarians riding this ram." },
+  { id:40,name:"Dark Prince",   emoji:"🗡️",elixir:4, rarity:"Epic",     type:"Troop",  arena:7, hp:68, dmg:62, speed:65, tags:["Melee","AoE","Charge"], desc:"The Dark Prince charges and deals double damage on his first attack. A little prince with a big attitude." },
+  { id:41,name:"Prince",        emoji:"🤴", elixir:5, rarity:"Epic",     type:"Troop",  arena:7, hp:72, dmg:78, speed:65, tags:["Melee","Ground","Charge"], desc:"Don't let the little pony fool you. Once the Prince gets charging, you're in trouble." },
+  { id:42,name:"Lightning",     emoji:"⚡", elixir:6, rarity:"Epic",     type:"Spell",  arena:7, hp:0,  dmg:90, speed:0,  tags:["Spell","Chain","Stun"], desc:"Strikes up to three enemies with lightning, dealing massive damage and stunning them." },
+  { id:43,name:"Freeze",        emoji:"❄️", elixir:4, rarity:"Epic",     type:"Spell",  arena:8, hp:0,  dmg:0,  speed:0,  tags:["Spell","Freeze","Support"], desc:"Freezes and damages all enemies in the target area, giving your troops time to attack." },
+  { id:44,name:"Poison",        emoji:"☠️", elixir:4, rarity:"Epic",     type:"Spell",  arena:5, hp:0,  dmg:55, speed:0,  tags:["Spell","DoT","AoE"], desc:"Slows down and damages all enemies in the target area. Very effective vs swarms." },
+  { id:45,name:"X-Bow",         emoji:"🏹", elixir:6, rarity:"Epic",     type:"Building",arena:3,hp:55, dmg:55, speed:0,  tags:["Building","Ranged","Offensive"], desc:"Shoots long range crossbow bolts, targeting anything in the arena." },
+  // LEGENDARY
+  { id:46,name:"Mega Knight",   emoji:"🦁", elixir:7, rarity:"Legendary",type:"Troop",  arena:10,hp:99, dmg:88, speed:55, tags:["Melee","AoE","Jump","Tanky"], desc:"He lands with the force of 1,000 mustaches, then jumps from one foe to the next dealing huge area damage." },
+  { id:47,name:"Inferno Dragon", emoji:"🔥",elixir:4, rarity:"Legendary",type:"Troop",  arena:9, hp:65, dmg:99, speed:55, tags:["Air","Building","Ramp"], desc:"Shoots a Flame that increases in damage over time. Dragonfire melts Barbarians and buildings alike." },
+  { id:48,name:"Log",           emoji:"🪵", elixir:2, rarity:"Legendary",type:"Spell",  arena:6, hp:0,  dmg:50, speed:0,  tags:["Spell","Push","Ground"], desc:"A large log is sent rolling through the Arena. Deals damage and pushes back ground troops." },
+  { id:49,name:"Sparky",        emoji:"⚡", elixir:6, rarity:"Legendary",type:"Troop",  arena:10,hp:70, dmg:99, speed:40, tags:["Ranged","Electric","Stun"], desc:"Sparky slowly charges up, then discharges Zap that stuns and deals massive area damage." },
+  { id:50,name:"Lumberjack",    emoji:"🪓", elixir:4, rarity:"Legendary",type:"Troop",  arena:9, hp:60, dmg:80, speed:80, tags:["Melee","Rage","Fast"], desc:"He chops trees by day and hunts opponents by night. Drops a Rage Potion when destroyed." },
+  { id:51,name:"Miner",         emoji:"⛏️",elixir:3, rarity:"Legendary",type:"Troop",  arena:9, hp:65, dmg:62, speed:60, tags:["Melee","Tunnel","Surprise"], desc:"The Miner can burrow to anywhere in the Arena. He's like a mole that punches things." },
+  { id:52,name:"Princess",      emoji:"👸", elixir:3, rarity:"Legendary",type:"Troop",  arena:7, hp:25, dmg:55, speed:55, tags:["Ranged","Air","AoE","Fire"], desc:"This Fiery Princess shoots flaming arrows from long range. If you get too close, she'll set you on fire. Literally." },
+  { id:53,name:"Ice Wizard",    emoji:"🧊", elixir:3, rarity:"Legendary",type:"Troop",  arena:8, hp:40, dmg:50, speed:50, tags:["Ranged","Slow","AoE"], desc:"This chill Wizard's icy spells slow down enemies and sap the strength from even the biggest and baddest troops." },
+  { id:54,name:"Electro Wizard",emoji:"⚡", elixir:4, rarity:"Legendary",type:"Troop",  arena:7, hp:45, dmg:70, speed:55, tags:["Ranged","Electric","Chain"], desc:"He lands with a mighty Zap that stuns nearby enemies. Then he continues to stun and shock until there is no one left." },
+  { id:55,name:"Night Witch",   emoji:"🧛", elixir:4, rarity:"Legendary",type:"Troop",  arena:10,hp:50, dmg:78, speed:55, tags:["Melee","Summons","Bats"], desc:"Summons Bats and attacks both ground and air. At night, she's not the one you want to run into in a dark alley." },
+  { id:56,name:"Magic Archer",  emoji:"🧝", elixir:4, rarity:"Legendary",type:"Troop",  arena:9, hp:40, dmg:60, speed:50, tags:["Ranged","Ground","Air","Piercing"], desc:"Not quite a Wizard, he shoots a magic arrow that passes through and damages all enemies in its path." },
+  { id:57,name:"Ram Rider",     emoji:"🐏", elixir:5, rarity:"Legendary",type:"Troop",  arena:11,hp:70, dmg:65, speed:70, tags:["Melee","Building","Snare"], desc:"Her Ram, not a very good jumper, still acts as her battering ram. Her Bolas slow down enemies." },
+  // CHAMPION
+  { id:58,name:"Archer Queen",  emoji:"👑", elixir:5, rarity:"Champion", type:"Troop",  arena:14,hp:60, dmg:75, speed:65, tags:["Ranged","Air","Ground","Ability"], desc:"The Archer Queen fires faster than any Musketeer, and her ability makes her go invisible and summon Archers. Long live the Queen!" },
+  { id:59,name:"Golden Knight", emoji:"🌟", elixir:4, rarity:"Champion", type:"Troop",  arena:14,hp:72, dmg:80, speed:70, tags:["Melee","Ground","Chain","Ability"], desc:"Tosses his glorious mane and then dashes, chaining to nearby enemies. He's the golden boy of the arena." },
+  { id:60,name:"Skeleton King",  emoji:"💀", elixir:4, rarity:"Champion",type:"Troop",  arena:14,hp:80, dmg:70, speed:55, tags:["Melee","Ground","Ability","Tanky"], desc:"His soul ability makes him collect souls from dead troops to heal and summon an army of Skeletons. Bow to the king." },
+];
+
+// Rarity order for sorting
+const RARITY_ORDER = { Common:1, Rare:2, Epic:3, Legendary:4, Champion:5 };
+
+// Card glow & top gradient per rarity
+const RARITY_STYLE = {
+  Common:    { glow: "rgba(150,150,180,0.4)", top: "#1a1a2e" },
+  Rare:      { glow: "rgba(30,144,255,0.5)",  top: "#0f1a35" },
+  Epic:      { glow: "rgba(108,43,217,0.6)",  top: "#1a0d30" },
+  Legendary: { glow: "rgba(255,215,0,0.6)",   top: "#2a1a00" },
+  Champion:  { glow: "rgba(0,212,255,0.6)",   top: "#001a2a" },
+};
+
+// ============================================================
+// INTRO
+// ============================================================
+function spawnParticles() {
+  const container = document.getElementById('particles');
+  const colors = ['#FFD700','#FF6B00','#FF4444','#B87CFF','#00D4FF','#FFFFFF'];
+  for (let i = 0; i < 40; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 6 + 2;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      left:${Math.random()*100}%;
+      animation-duration:${Math.random()*4+3}s;
+      animation-delay:${Math.random()*3}s;
+      box-shadow:0 0 ${size*2}px currentColor;
+    `;
+    container.appendChild(p);
+  }
+}
+
+spawnParticles();
+
+setTimeout(() => {
+  const intro = document.getElementById('intro');
+  const app   = document.getElementById('app');
+  intro.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+  intro.style.opacity    = '0';
+  intro.style.transform  = 'scale(1.08)';
+  setTimeout(() => {
+    intro.style.display = 'none';
+    app.classList.add('visible');
+    renderCards(CARDS);
+  }, 800);
+}, 3800);
+
+// ============================================================
+// RENDER CARDS
+// ============================================================
+let currentFilter = 'All';
+let currentSearch = '';
+let currentSort   = 'name';
+
+function getFilteredCards() {
+  let list = [...CARDS];
+  if (currentFilter !== 'All') list = list.filter(c => c.rarity === currentFilter);
+  if (currentSearch) {
+    const q = currentSearch.toLowerCase();
+    list = list.filter(c => c.name.toLowerCase().includes(q) || c.tags.some(t => t.toLowerCase().includes(q)) || c.type.toLowerCase().includes(q));
+  }
+  if (currentSort === 'name')        list.sort((a,b) => a.name.localeCompare(b.name));
+  if (currentSort === 'elixir')      list.sort((a,b) => a.elixir - b.elixir);
+  if (currentSort === 'elixir-desc') list.sort((a,b) => b.elixir - a.elixir);
+  if (currentSort === 'rarity')      list.sort((a,b) => RARITY_ORDER[a.rarity] - RARITY_ORDER[b.rarity]);
+  return list;
+}
+
+function renderCards(cards) {
+  const grid = document.getElementById('card-grid');
+  const title = document.getElementById('section-title');
+  const badge = document.getElementById('total-badge');
+  grid.innerHTML = '';
+  badge.textContent = `${cards.length} Cards`;
+  title.textContent = `⚔️ ${currentFilter === 'All' ? 'All Cards' : currentFilter + ' Cards'}`;
+
+  if (cards.length === 0) {
+    grid.innerHTML = `<div id="no-results" style="display:block;grid-column:1/-1;padding:60px 24px;text-align:center;color:var(--muted)"><div style="font-size:48px;margin-bottom:12px">🔍</div><div>No cards found for "<strong>${currentSearch}</strong>"</div></div>`;
+    return;
+  }
+
+  cards.forEach((card, i) => {
+    const s = RARITY_STYLE[card.rarity] || RARITY_STYLE.Common;
+    const el = document.createElement('div');
+    el.className = 'cr-card';
+    el.style.setProperty('--card-glow', s.glow);
+    el.style.setProperty('--card-accent', s.glow.replace('0.4','1').replace('0.5','1').replace('0.6','1'));
+    el.style.animationDelay = `${i * 0.03}s`;
+    el.innerHTML = `
+      <div class="rarity-bar bar-${card.rarity}"></div>
+      <div class="card-art" style="--card-top:${s.top}">
+        <div class="elixir-cost">${card.elixir}</div>
+        ${card.emoji}
+      </div>
+      <div class="card-info">
+        <div class="card-name">${card.name}</div>
+        <div class="card-meta">
+          <span class="rarity-pill rarity-${card.rarity}">${card.rarity}</span>
+          <span>${card.type}</span>
+        </div>
+      </div>
+    `;
+    el.addEventListener('click', () => openModal(card));
+    grid.appendChild(el);
+  });
+}
+
+// ============================================================
+// MODAL
+// ============================================================
+function openModal(card) {
+  const overlay = document.getElementById('modal-overlay');
+  document.getElementById('modal-name').textContent = card.name;
+  document.getElementById('modal-character').textContent = card.emoji;
+  document.getElementById('modal-header-meta').innerHTML = `
+    <span class="rarity-pill rarity-${card.rarity}">${card.rarity}</span>
+    <span style="color:var(--muted);font-size:12px">• ${card.type} • Arena ${card.arena}</span>
+  `;
+
+  // Stats grid
+  document.getElementById('modal-stats').innerHTML = `
+    <div class="stat-item">
+      <span class="stat-label">Elixir Cost</span>
+      <span class="stat-value purple">${card.elixir} 💜</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Hitpoints</span>
+      <span class="stat-value green">${card.hp}%</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Damage</span>
+      <span class="stat-value" style="color:#ff6b6b">${card.dmg}%</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Speed</span>
+      <span class="stat-value blue">${card.speed > 0 ? card.speed+'%' : '—'}</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Type</span>
+      <span class="stat-value" style="font-size:13px">${card.type}</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Unlocks</span>
+      <span class="stat-value teal">Arena ${card.arena}</span>
+    </div>
+  `;
+
+  // Tags
+  document.getElementById('modal-tags').innerHTML = card.tags.map(t => `<span class="modal-tag">${t}</span>`).join('');
+
+  // Description
+  document.getElementById('modal-desc').innerHTML = `<p>${card.desc}</p>`;
+
+  // Open overlay
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  // Animate bars after slight delay
+  setTimeout(() => {
+    document.getElementById('bar-damage').style.width = card.dmg + '%';
+    document.getElementById('bar-hp').style.width     = card.hp + '%';
+    document.getElementById('bar-speed').style.width  = card.speed + '%';
+  }, 100);
+}
+
+function closeModal() {
+  const overlay = document.getElementById('modal-overlay');
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+  // Reset bars
+  document.getElementById('bar-damage').style.width = '0';
+  document.getElementById('bar-hp').style.width     = '0';
+  document.getElementById('bar-speed').style.width  = '0';
+}
+
+document.getElementById('modal-close').addEventListener('click', closeModal);
+document.getElementById('modal-overlay').addEventListener('click', (e) => {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+// ============================================================
+// FILTERS & SEARCH
+// ============================================================
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    renderCards(getFilteredCards());
+  });
+});
+
+document.getElementById('search-input').addEventListener('input', (e) => {
+  currentSearch = e.target.value.trim();
+  renderCards(getFilteredCards());
+});
+
+document.getElementById('sort-select').addEventListener('change', (e) => {
+  currentSort = e.target.value;
+  renderCards(getFilteredCards());
+});
+</script>
+</body>
+</html>
